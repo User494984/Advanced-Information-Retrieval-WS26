@@ -1,9 +1,13 @@
 from abc import ABC, abstractmethod
 
 Corpus = dict[str, dict[str, str]]  # {doc_id: {"title": ..., "text": ...}}
+""" Maps docId to {title: text} """
 Queries = dict[str, str]  # {query_id: "query text"}
+""" Maps queryId to queryText """
 Rankings = dict[str, dict[str, float]]  # {query_id: {doc_id: score}}
+""" Maps queryId to {docId, score}, unsorted """
 Qrels = dict[str, dict[str, int]]
+""" Maps queryId to {docId, rel} """
 
 
 class BaseRetriever(ABC):
