@@ -1,13 +1,10 @@
 from nfcorpus_ir.models.base import BaseRetriever, Corpus, Queries, Rankings
 import snowballstemmer
-from nltk.corpus import stopwords
 import regex as re
 import math
+from nfcorpus_ir.data.loader import load_en_stopwords
 
 from collections import Counter, defaultdict
-
-nltk.download("stopwords")
-ENGLISH_STOP_WORDS = set(stopwords.words("english"))
 
 
 class Tokenizer:
@@ -20,7 +17,8 @@ class Tokenizer:
         _token_re = re.compile(r"[a-z0-9]+")
         tokens = _token_re.findall(text.lower())
         if self.remove_stopwords:
-            tokens = [t for t in tokens if t not in ENGLISH_STOP_WORDS]
+            stopwords = load_en_stopwords()
+            tokens = [t for t in tokens if t not in stopwords]
         if self.use_stemming:
             tokens = self._stemmer.stemWords(tokens)
         return tokens
@@ -38,7 +36,6 @@ class BM25(BaseRetriever):
 
     def index(self, corpus: Corpus) -> None:
         """Build or load the search index over the document corpus."""
-        # corpus is {doc_id: {"title": ..., "text": ...}}
 
         # inverted index = tok -> [doc_id + tok frequency in doc]
         self.inverted_index: dict[str, dict[str, int]] = defaultdict(dict)
@@ -47,7 +44,6 @@ class BM25(BaseRetriever):
         total_tokens = 0
         for doc_id, doc in corpus.items():
             full_text = f"{doc.get('title', '')} {doc.get('text', '')}".strip()
-            print(full_text)
             tokens = self.tokenizer(full_text)
             self.doc_lens[doc_id] = len(tokens)
             total_tokens += len(tokens)
