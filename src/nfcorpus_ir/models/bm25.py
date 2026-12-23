@@ -1,10 +1,11 @@
-from nfcorpus_ir.models.base import BaseRetriever, Corpus, Queries, Rankings
-import snowballstemmer
-import regex as re
 import math
-from nfcorpus_ir.data.loader import load_en_stopwords
-
 from collections import Counter, defaultdict
+
+import regex as re
+import snowballstemmer
+
+from nfcorpus_ir.data.loader import load_en_stopwords
+from nfcorpus_ir.models.base import BaseRetriever, Corpus
 
 
 class Tokenizer:
@@ -32,7 +33,7 @@ class BM25(BaseRetriever):
     @property
     def name(self) -> str:
         """Unique identifier used for logging and saving run files."""
-        return "Okapi BM25"
+        return "Okapi_BM25"
 
     def index(self, corpus: Corpus) -> None:
         """Build or load the search index over the document corpus."""

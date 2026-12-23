@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 Corpus = dict[str, dict[str, str]]  # {doc_id: {"title": ..., "text": ...}}
 Queries = dict[str, str]  # {query_id: "query text"}
 Rankings = dict[str, dict[str, float]]  # {query_id: {doc_id: score}}
-QRels = dict[str, dict[str, int]]
+Qrels = dict[str, dict[str, int]]
 
 
 class BaseRetriever(ABC):

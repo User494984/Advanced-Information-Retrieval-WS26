@@ -1,6 +1,7 @@
 import nltk
-from nltk.corpus import stopwords
 from datasets import load_dataset
+from nltk.corpus import stopwords
+
 from nfcorpus_ir.models.base import Corpus, Queries
 
 
