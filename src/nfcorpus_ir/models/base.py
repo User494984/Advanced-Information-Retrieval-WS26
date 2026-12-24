@@ -1,11 +1,14 @@
 from abc import ABC, abstractmethod
 
-Corpus = dict[str, dict[str, str]]  # {doc_id: {"title": ..., "text": ...}}
+Corpus = dict[str, dict[str, str]]
 """ Maps docId to {title: text} """
-Queries = dict[str, str]  # {query_id: "query text"}
+
+Queries = dict[str, str]
 """ Maps queryId to queryText """
-Rankings = dict[str, dict[str, float]]  # {query_id: {doc_id: score}}
+
+Rankings = dict[str, dict[str, float]]
 """ Maps queryId to {docId, score}, unsorted """
+
 Qrels = dict[str, dict[str, int]]
 """ Maps queryId to {docId, rel} """
 
